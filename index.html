@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dew Drops Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EEF5F2;--surface:#FFFFFF;--ink:#12302C;--muted:#4B6762;--accent:#1F7A6D;--accent-ink:#FFFFFF;--drop:#BFE0E6;--sun:#F0C36B;--line:#CFE0DB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1F1D;--surface:#152A27;--ink:#E4F1EE;--muted:#9DB8B2;--accent:#5CC4B3;--accent-ink:#0E1F1D;--drop:#1F4A4E;--line:#25403C}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1F1D;--surface:#152A27;--ink:#E4F1EE;--muted:#9DB8B2;--accent:#5CC4B3;--accent-ink:#0E1F1D;--drop:#1F4A4E;--line:#25403C}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font:800 1.35rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:1.25rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:2.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+.hero p{color:var(--muted);max-width:32rem;margin:1.1rem 0 1.6rem;font-size:1.15rem}
+.search{display:flex;flex-wrap:wrap;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.45rem;max-width:34rem}
+.search input{flex:1 1 10rem;border:0;background:transparent;color:var(--ink);font:inherit;padding:.6rem 1rem;min-width:0}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:3px solid var(--accent)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;font:600 1rem Figtree,sans-serif;padding:.7rem 1.4rem;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.drop{width:100%;max-width:25rem;justify-self:center;animation:fall .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes fall{from{transform:translateY(-3rem);opacity:0}to{transform:none;opacity:1}}
+section{padding:3rem 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.75rem}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem 1.1rem;font:500 .95rem Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.5rem;overflow:hidden}
+.card .art{aspect-ratio:16/10;display:grid;place-items:end center;overflow:hidden}
+.card .art svg{width:70%;display:block}
+.card .body{padding:1.1rem 1.25rem 1.3rem}
+.card h3{font-size:1.3rem}
+.card .addr{color:var(--muted);font-size:.95rem;margin:.2rem 0 .8rem}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.price{font:700 1.25rem "Bricolage Grotesque",sans-serif}
+.facts{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;background:var(--drop);color:var(--ink);border-radius:999px;padding:.1rem .7rem;margin-bottom:.6rem}
+.empty{color:var(--muted);padding:1rem 0}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem;margin-top:1.5rem}
+.about h3{font-size:1.2rem;margin-bottom:.4rem}
+.about p{margin:0;color:var(--muted)}
+.contact{background:var(--drop);border-radius:2rem;padding:2.2rem 1.5rem}
+.contact form{display:grid;gap:.8rem;max-width:30rem;margin-top:1.2rem}
+.contact label{font-weight:600;font-size:.95rem}
+.contact input,.contact textarea{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:.9rem;font:inherit;padding:.7rem .9rem}
+.contact .btn{justify-self:start}
+#thanks{font-weight:600;margin:.5rem 0 0}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:1rem}.drop{max-width:14rem;order:-1;justify-self:start}nav{gap:.9rem;font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top" aria-label="Dew Drops home">
+    <svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 1C13 1 2 14 2 21a11 11 0 0 0 22 0C24 14 13 1 13 1Z" fill="var(--accent)"/><path d="M7.5 21a5.5 5.5 0 0 0 4 5.3" stroke="var(--accent-ink)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    Dew Drops
+  </a>
+  <nav aria-label="Main"><a href="#listings">Homes</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Find a home that feels like a fresh morning.</h1>
+    <p>Dew Drops is a small team of local agents helping you buy, sell and rent homes with clear prices and no pressure.</p>
+    <form class="search" id="searchForm" role="search">
+      <input id="q" type="search" placeholder="Street or neighborhood" aria-label="Street or neighborhood">
+      <button class="btn" type="submit">Search homes</button>
+    </form>
+  </div>
+  <svg class="drop" viewBox="0 0 300 360" role="img" aria-label="A water droplet containing a small house">
+    <path d="M150 12C150 12 28 160 28 238a122 122 0 0 0 244 0C272 160 150 12 150 12Z" fill="var(--drop)"/>
+    <path d="M62 240a88 88 0 0 0 52 80" stroke="#fff" stroke-opacity=".7" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M100 262v-52l50-38 50 38v52Z" fill="var(--accent)"/>
+    <path d="M90 214l60-46 60 46" stroke="var(--ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="137" y="228" width="26" height="34" rx="4" fill="var(--sun)"/>
+  </svg>
+</div>
+
+<section id="listings" aria-labelledby="lh">
+  <h2 id="lh">Homes available now</h2>
+  <div class="chips" role="group" aria-label="Filter homes">
+    <button class="chip" aria-pressed="true" data-k="All">All</button>
+    <button class="chip" aria-pressed="false" data-k="House">Houses</button>
+    <button class="chip" aria-pressed="false" data-k="Condo">Condos</button>
+    <button class="chip" aria-pressed="false" data-k="Rental">Rentals</button>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</section>
+
+<section id="about" aria-labelledby="ah">
+  <h2 id="ah">Why people choose Dew Drops</h2>
+  <div class="about">
+    <div><h3>Prices stated up front</h3><p>Every listing shows its full asking price and monthly rent. Fees are explained before you sign anything.</p></div>
+    <div><h3>Agents who live here</h3><p>Our agents know the schools, commutes and quiet streets because they walk them every day.</p></div>
+    <div><h3>Tours on your schedule</h3><p>Book a visit in the evening or on a weekend. We will meet you at the door.</p></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="ch">
+  <div class="contact">
+    <h2 id="ch">Talk to an agent</h2>
+    <form id="cform">
+      <div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+      <div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div>
+      <div><label for="m">What are you looking for?</label><textarea id="m" rows="3"></textarea></div>
+      <button class="btn" type="submit">Send message</button>
+      <p id="thanks" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© 2026 Dew Drops Real Estate. Sample listings shown for demonstration.</footer>
+</div>
+
+<script>
+var HOMES=[
+ {t:"The Alder Cottage",a:"214 Marlow Street, Eastbrook",p:"$485,000",b:3,ba:2,s:"1,640 sq ft",k:"House",c:"#BFE0E6",h:"#1F7A6D"},
+ {t:"Fernlight Loft",a:"88 Quay Road, Harbor District",p:"$362,000",b:2,ba:2,s:"1,120 sq ft",k:"Condo",c:"#F4E3B5",h:"#2B5F73"},
+ {t:"Willow Bend House",a:"9 Willow Bend, Northfield",p:"$629,000",b:4,ba:3,s:"2,380 sq ft",k:"House",c:"#D5E8CC",h:"#3B7A57"},
+ {t:"Mist Street Flat",a:"45 Mist Street, Old Town",p:"$2,350/mo",b:2,ba:1,s:"940 sq ft",k:"Rental",c:"#D9DFF2",h:"#4A5FA0"},
+ {t:"Clover Court Condo",a:"302 Clover Court, Eastbrook",p:"$298,000",b:1,ba:1,s:"720 sq ft",k:"Condo",c:"#F6D9D0",h:"#B2594A"},
+ {t:"Birchwood Bungalow",a:"17 Birchwood Lane, Northfield",p:"$2,900/mo",b:3,ba:2,s:"1,480 sq ft",k:"Rental",c:"#BFE0E6",h:"#2F8F83"}
+];
+var kind="All",term="";
+function art(c,h){return '<div class="art" style="background:'+c+'"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 120V62l70-48 70 48v58Z" fill="'+h+'"/><rect x="84" y="74" width="32" height="46" rx="5" fill="#F0C36B"/><rect x="46" y="70" width="22" height="22" rx="3" fill="#fff" fill-opacity=".8"/><rect x="132" y="70" width="22" height="22" rx="3" fill="#fff" fill-opacity=".8"/></svg></div>'}
+function render(){
+ var g=document.getElementById("grid"),out="";
+ HOMES.forEach(function(x){
+  if(kind!=="All"&&x.k!==kind)return;
+  if(term&&(x.a+" "+x.t).toLowerCase().indexOf(term)<0)return;
+  out+='<article class="card">'+art(x.c,x.h)+'<div class="body"><span class="tag">'+x.k+'</span><h3>'+x.t+'</h3><p class="addr">'+x.a+'</p><div class="row"><span class="price">'+x.p+'</span><span class="facts">'+x.b+' bd, '+x.ba+' ba, '+x.s+'</span></div></div></article>';
+ });
+ g.innerHTML=out||'<p class="empty">No homes match that search. Try a different street or neighborhood.</p>';
+}
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
+ kind=b.getAttribute("data-k");
+ document.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});
+ render();
+})});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+ e.preventDefault();term=document.getElementById("q").value.trim().toLowerCase();render();
+ document.getElementById("listings").scrollIntoView();
+});
+document.getElementById("cform").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("thanks").textContent="Thanks, "+document.getElementById("n").value+". An agent will reply within one business day.";
+ e.target.reset();
+});
+render();
+</script>
+</body>
+</html>
